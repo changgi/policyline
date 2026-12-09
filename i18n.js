@@ -95,6 +95,7 @@
 "주요 섹션": "Main sections",
 "줄": "Line",
 "지적 7건": "7 findings",
+"처리 위탁": "Outsourced processing",
 "처리방침 기재 점수": "Policy completeness score",
 "처리방침 넣기로 바로 가기": "Skip to the policy",
 "처리방침을 그대로 붙여넣으세요": "Paste the policy as it is",
