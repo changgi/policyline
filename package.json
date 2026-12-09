@@ -1,0 +1,13 @@
+{
+  "name": "policyline",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Policyline — 개인정보 처리방침을 법정 기재 항목 16개로 판정하고 누락·부실 항목을 줄 번호로 짚는 정적 도구 (KO/EN, 전송 0)",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test tests/policyline.test.js",
+    "e2e": "python3 scripts/e2e_check.py",
+    "check": "python3 harness/check.py"
+  }
+}

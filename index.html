@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Policyline — 이 방침은 법이 정한 것을 말하는가</title>
+<meta name="description" content="개인정보 처리방침을 그대로 붙여넣으면 법정 기재 항목 16개를 찾아 목적·항목·보유·파기, 제공·위탁·국외, 권리·책임·안전, 공개·운영의 네 축으로 판정하고 누락된 항목을 줄 번호로 짚어 줍니다. 처리방침은 브라우저를 떠나지 않습니다.">
+<link rel="canonical" href="https://changgi.github.io/policyline/">
+<meta name="theme-color" content="#f2f1e6">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Policyline">
+<meta property="og:title" content="이 방침은 법이 정한 것을 말하는가">
+<meta property="og:description" content="법정 기재 항목 16개를 네 축으로. 누락된 항목을 줄 번호로 짚습니다. 처리방침은 전송되지 않습니다.">
+<meta property="og:url" content="https://changgi.github.io/policyline/">
+<meta property="og:image" content="https://changgi.github.io/policyline/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Policyline 화면 — 처리방침의 점수와 항목별 충족 표">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Policyline — 이 방침은 법이 정한 것을 말하는가">
+<meta name="twitter:description" content="파기 방법이 없고, 위탁 수탁자가 없고, 보호책임자 연락처가 없는 자리를 줄 번호로. 브라우저 안에서만.">
+<meta name="twitter:image" content="https://changgi.github.io/policyline/og.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="assets/app.css" as="style">
+<link rel="stylesheet" href="assets/app.css">
+<script src="i18n.js" data-base="ko" data-slot=".topbar__inner" data-ink="dark" defer></script>
+<style>
+  :focus-visible { outline: 2px solid #1d5c55; outline-offset: 2px; }
+  a, button, input, select, textarea, summary, [role="button"] { touch-action: manipulation; }
+  html { overflow-x: clip; }
+</style>
+<script id="lang-boot">
+/* 언어를 첫 페인트 전에 정한다 — ?lang → localStorage → 시간대·브라우저 언어. */
+(function () {
+  try {
+    var p = new URLSearchParams(location.search).get('lang');
+    var s = null;
+    try { s = localStorage.getItem('i18n-lang'); } catch (e) {}
+    var l = (p === 'en' || p === 'ko') ? p : (s === 'en' || s === 'ko') ? s :
+      ((Intl.DateTimeFormat().resolvedOptions().timeZone === 'Asia/Seoul' ||
+        String(navigator.language || '').toLowerCase().indexOf('ko') === 0) ? 'ko' : 'en');
+    document.documentElement.lang = l;
+    document.documentElement.setAttribute('data-lang', l);
+    document.documentElement.setAttribute('data-i18n-source', (p === 'en' || p === 'ko') ? 'url' : (s ? 'stored' : 'auto'));
+  } catch (e) {}
+})();
+</script>
+</head>
+<body>
+
+<a class="skip" href="#input">처리방침 넣기로 바로 가기</a>
+
+<header class="topbar">
+  <div class="wrap topbar__inner">
+    <a class="brand" href="./" aria-label="Policyline 홈">
+      <span class="brand__mark" aria-hidden="true">PL</span>
+      <span class="brand__name"><b>Policyline</b><span>개인정보 처리방침 판정</span></span>
+    </a>
+    <nav class="topnav" aria-label="주요 섹션">
+      <a href="#input">방침</a>
+      <a href="#scorecard">판정</a>
+      <a href="#items">항목</a>
+      <a href="#fixes">할 일</a>
+      <a href="#report">보고서</a>
+      <a href="#method">기준</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero__grid">
+    <div>
+      <p class="eyebrow">A privacy policy is a promise written in items</p>
+      <h1 id="hero-title">이 방침은<br>법이 정한 것을 말하는가</h1>
+      <p class="lede">개인정보 처리방침을 그대로 붙여넣으면 「개인정보 보호법」 제30조와 같은 법 시행령 제31조가 요구하는 법정 기재 항목 16개를 찾아 — 처리 목적, 항목, 보유 기간, 파기 방법, 제3자 제공, 위탁, 국외 이전, 권리와 행사 방법, 보호책임자 연락처, 안전성 확보 조치, 쿠키, 시행일과 변경 안내 — 네 축으로 판정하고, 빠진 항목을 줄 번호로 짚습니다. 파기 방법이 없고, 수탁자가 없고, 보호책임자 연락처가 없는 방침은 그 조항이 있는 것처럼 보이지만 감독 점검에서는 없는 것과 같습니다. 처리방침은 저장되지도 전송되지도 않습니다.</p>
+      <div class="cta-row">
+        <button class="btn" id="sample-bad" type="button">바로 판정하기</button>
+        <a class="btn ghost" href="#input">내 방침 넣기</a>
+        <a class="btn ghost" href="#method">판정 기준</a>
+      </div>
+      <ul class="proof">
+        <li><b>16</b><span>법정 기재 항목</span></li>
+        <li><b>4</b><span>판정 축</span></li>
+        <li><b>7</b><span>표본 지적</span></li>
+        <li><b>0</b><span>전송</span></li>
+      </ul>
+    </div>
+
+    <div class="specimen" aria-label="표본 개인정보 처리방침의 판정 요약">
+      <div class="specimen__head">
+        <b>표본 · 한빛기록원 개인정보 처리방침</b>
+        <span>25줄 · 항목 16 · 지적 7건</span>
+      </div>
+      <div class="specimen__body">
+        <div class="specimen__best">
+          <span class="grade">D</span>
+          <span class="specimen__num">61.2</span>
+          <span class="specimen__unit">/ 100<br>지적 7건</span>
+        </div>
+        <ul class="axis-mini" aria-label="네 축 가운데 넷">
+          <li data-on="0"><i></i>목적·항목·보유</li>
+          <li data-on="0"><i></i>제공·위탁·국외</li>
+          <li data-on="0"><i></i>권리·책임·안전</li>
+          <li data-on="0"><i></i>공개·운영</li>
+        </ul>
+        <table class="mini">
+          <thead><tr><th>항목</th><th>판정</th></tr></thead>
+          <tbody>
+            <tr><td>파기 절차·방법</td><td>부실</td></tr>
+            <tr><td>안전성 확보 조치</td><td>누락</td></tr>
+            <tr><td>보호책임자 연락처</td><td>부실</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="specimen__foot"><span>높은 지적 <b>1</b></span><span>누락 <b>1</b></span><span>부실 <b>5</b></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="input" class="sec" aria-labelledby="input-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">01 — 방침</p>
+      <h2 id="input-title">처리방침을 그대로 붙여넣으세요</h2>
+      <p class="sec__lede">홈페이지에 게시한 처리방침 전문을 그대로 넣으면 됩니다. 번호가 붙은 항목(1. 2. …)이나 마크다운 제목(#)으로 나뉘어 있으면 항목마다 그 절 안에서 요건을 찾고, 나뉘어 있지 않으면 글 전체에서 찾습니다. 표로 붙인 제공·위탁 내역도 그대로 읽습니다. 붙여넣은 글은 브라우저 안에서만 읽습니다.</p>
+    </div>
+
+    <div class="panel">
+      <div class="panel__head">
+        <h3>개인정보 처리방침</h3>
+        <span class="panel__note" id="input-status">—</span>
+      </div>
+      <div class="toolbar">
+        <label class="file"><input type="file" id="file-input" accept=".txt,.md,.html,.csv,text/plain,text/markdown"><span>방침 파일 고르기</span></label>
+        <button class="btn small ghost" id="sample-bad-2" type="button">표본 — 빠진 곳이 많은 방침</button>
+        <button class="btn small ghost" id="sample-clean" type="button">표본 — 갖춘 방침</button>
+        <div class="toolbar__right">
+          <button class="btn small" id="run-btn" type="button">판정하기</button>
+          <button class="btn small ghost" id="clear-btn" type="button">비우기</button>
+        </div>
+      </div>
+      <label class="visually-hidden" for="doc-text">개인정보 처리방침</label>
+      <textarea id="doc-text" cols="120" rows="16" spellcheck="false"></textarea>
+      <p class="hint" id="input-hint">게시된 처리방침을 그대로 넣으세요. 항목 이름이 조금 달라도 알아보고, 표의 칸 이름(제공받는 자·목적·항목·보유 기간, 수탁자·위탁 업무)도 함께 읽습니다. 판정은 글에 적힌 것만 봅니다.</p>
+    </div>
+  </div>
+</section>
+
+<section id="scorecard" class="sec sec--alt" aria-labelledby="score-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">02 — 판정</p>
+      <h2 id="score-title">이 방침으로 설명이 되는가</h2>
+      <p class="sec__lede">축 점수는 항목마다 갖춘 정도(갖춤 1 · 부실 절반 · 누락 0)를 가중해 합한 값입니다. 해당되지 않는 항목(제3자 제공을 하지 않는다고 밝힌 경우 등)은 분모에서 뺍니다. 여기에 누락된 필수 항목의 비율만큼 감점을 적용합니다 — 필수 항목 하나가 없으면 나머지가 좋아도 그 방침은 법이 정한 것을 다 말하지 못한 것입니다.</p>
+    </div>
+
+    <div class="score-grid">
+      <div class="panel score-panel">
+        <div class="panel__head"><h3>처리방침 기재 점수</h3><span class="panel__note" id="score-note">—</span></div>
+        <div class="score-big">
+          <span class="grade grade--lg" id="grade">—</span>
+          <span class="score-num" id="score">—</span>
+          <span class="score-unit">/ 100</span>
+        </div>
+        <div class="gate" id="gate">—</div>
+        <p class="penalty" id="penalty-note">—</p>
+        <ul class="counts">
+          <li><b id="c-high">0</b><span>높음</span></li>
+          <li><b id="c-med">0</b><span>보통</span></li>
+          <li><b id="c-low">0</b><span>낮음</span></li>
+        </ul>
+      </div>
+
+      <div class="panel">
+        <div class="panel__head"><h3>네 축</h3><span class="panel__note" id="axes-note">—</span></div>
+        <div class="axes" id="axis-bars"></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel__head">
+        <h3>발견한 것</h3>
+        <div class="segmented" role="group" aria-label="심각도 필터">
+          <button class="seg" data-sev="all" aria-pressed="true" type="button">전체</button>
+          <button class="seg" data-sev="high" aria-pressed="false" type="button">높음</button>
+          <button class="seg" data-sev="med" aria-pressed="false" type="button">보통</button>
+          <button class="seg" data-sev="low" aria-pressed="false" type="button">낮음</button>
+        </div>
+      </div>
+      <ul class="findings" id="findings" aria-live="polite"></ul>
+    </div>
+  </div>
+</section>
+
+<section id="items" class="sec" aria-labelledby="items-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">03 — 항목</p>
+      <h2 id="items-title">열여섯 항목 가운데 무엇이 있고 무엇이 없나</h2>
+      <p class="sec__lede">칸 하나가 법정 기재 항목 하나입니다. 초록은 갖춤, 노랑은 부실(항목은 있으나 세부 요건이 모자람), 붉음은 누락, 회색은 해당 없음입니다. 아래 표는 항목마다 근거 조문과 충족한 요건 수, 글이 처음 나온 줄을 보여 줍니다 — 그 줄로 가서 무엇이 비었는지 바로 고칠 수 있습니다.</p>
+    </div>
+
+    <ul class="kpis">
+      <li class="kpi"><b id="k-items">0</b><span>법정 항목</span></li>
+      <li class="kpi"><b id="k-ok">0</b><span>갖춤</span></li>
+      <li class="kpi"><b id="k-thin">0</b><span>부실</span></li>
+      <li class="kpi"><b id="k-missing">0</b><span>누락</span></li>
+    </ul>
+
+    <div class="panel">
+      <div class="panel__head"><h3>항목 충족 지도</h3><span class="panel__note" id="map-note">—</span></div>
+      <div class="cov" id="cov" aria-live="polite"></div>
+      <ul class="legend">
+        <li data-k="ok"><i></i>갖춤</li>
+        <li data-k="watch"><i></i>부실</li>
+        <li data-k="tight"><i></i>누락</li>
+        <li data-k="na"><i></i>해당 없음</li>
+      </ul>
+    </div>
+
+    <div class="panel">
+      <div class="panel__head"><h3>항목별 근거와 줄</h3><span class="panel__note" id="chain-note">—</span></div>
+      <div class="table-scroll">
+        <table class="grid grid--tight" id="chain-table">
+          <thead><tr><th>항목</th><th>근거</th><th>상태</th><th>충족</th><th>줄</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="hint" id="chain-hint">—</p>
+    </div>
+  </div>
+</section>
+
+<section id="fixes" class="sec sec--alt" aria-labelledby="fixes-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">04 — 할 일</p>
+      <h2 id="fixes-title">이번에 바꿀 세 가지</h2>
+      <p class="sec__lede">점수를 가장 많이 잃은 축부터 정합니다. 새 문장을 쓰는 것보다 이미 있는 조항에 빠진 칸을 채우는 일이 먼저입니다 — 파기 방법 한 줄, 수탁자 이름 한 칸, 보호책임자 이메일 한 칸이 대개 가장 큰 구멍을 메웁니다. 고친 뒤 같은 글을 다시 넣어 점수와 항목 상태가 어떻게 움직이는지 남기세요.</p>
+    </div>
+    <div class="fixes" id="fix-cards"></div>
+    <div class="panel">
+      <div class="panel__head"><h3>확인 목록</h3><span class="panel__note" id="fix-note">—</span></div>
+      <ol class="report" id="fix-list"></ol>
+    </div>
+  </div>
+</section>
+
+<section id="report" class="sec" aria-labelledby="report-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">05 — 보고서</p>
+      <h2 id="report-title">숫자에 조건을 붙여</h2>
+      <p class="sec__lede">문장마다 그 숫자가 나온 조건(줄 수, 항목 수, 적용한 규칙과 그 근거)을 함께 적습니다. 이 보고서는 방침을 대신 고치지 않고, 개인정보 영향 점검과 다음 개정에 올릴 근거만 남깁니다.</p>
+    </div>
+    <div class="panel">
+      <ol class="report" id="report-body"></ol>
+      <div class="toolbar">
+        <button class="btn small ghost" id="copy-report" type="button">문장 복사</button>
+        <button class="btn small ghost" id="export-md" type="button">Markdown 저장</button>
+        <button class="btn small ghost" id="export-csv" type="button">CSV 저장</button>
+        <button class="btn small ghost" id="print-report" type="button">인쇄 · PDF</button>
+      </div>
+      <p class="hint" id="report-status" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section id="method" class="sec sec--alt" aria-labelledby="method-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">06 — 기준</p>
+      <h2 id="method-title">무엇을 세고, 무엇은 세지 않는가</h2>
+    </div>
+
+    <div class="method">
+      <div class="mcard">
+        <span class="mnum">RULE 1</span>
+        <h3>법이 열거한 항목이 기준이다</h3>
+        <p>「개인정보 보호법」 제30조 제1항은 처리 목적, 처리 및 보유 기간, 제3자 제공, 파기 절차·방법, 민감정보의 공개 가능성, 위탁, 가명정보, 정보주체의 권리와 행사 방법, 보호책임자 연락처, 자동 수집 장치, 그 밖에 대통령령으로 정한 사항을 처리방침에 담도록 정합니다. 시행령 제31조 제1항은 그 대통령령 사항으로 처리하는 개인정보의 항목, 국외 이전, 안전성 확보 조치, 국외 직접 수집 시 국가명을 듭니다. 이 도구의 16개 항목이 그 열거를 그대로 옮긴 것입니다.</p>
+      </div>
+      <div class="mcard">
+        <span class="mnum">RULE 2</span>
+        <h3>항목이 있는 것과 갖춘 것은 다르다</h3>
+        <p>“개인정보를 파기합니다”라는 한 줄은 파기 항목이 있는 것이지만, 절차와 방법을 말하지 않으면 부실입니다. 이 도구는 항목마다 요건을 나누어(예: 파기 = 절차 + 방법, 제3자 제공 = 받는 자 + 목적 + 항목 + 보유 기간) 몇 개를 채웠는지 셉니다. 요건의 절반만 있으면 절반으로 봅니다.</p>
+      </div>
+      <div class="mcard">
+        <span class="mnum">RULE 3</span>
+        <h3>해당 없음은 밝혀야 해당 없음이다</h3>
+        <p>제3자 제공·위탁·국외 이전·가명정보·민감정보·쿠키는 처리하는 경우에만 적는 항목입니다. 글이 그 처리를 다루지 않으면 분모에서 빼고, “제3자에게 제공하지 않습니다”처럼 밝히면 해당 없음으로 적습니다. 다만 그 밝힘이 실제 처리와 맞는지는 이 도구가 확인할 수 없습니다.</p>
+      </div>
+    </div>
+
+    <div class="note">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1d5c55" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+      <p>이 도구는 붙여넣은 글만 읽습니다. 실제 게시 화면과 링크, 내부 처리 절차, 위탁 계약의 내용, 정보주체의 동의를 받은 기록, 개인정보 영향평가의 결과는 확인하지 못합니다. 기관의 방침 작성지침이 이 기준과 다르면 그 지침을 먼저 따르세요.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <strong>Policyline</strong>
+        <p>개인정보 처리방침을 「개인정보 보호법」 제30조와 같은 법 시행령 제31조의 법정 기재 항목 16개로 판정하고, 누락·부실 항목을 줄 번호로 짚는 정적 페이지입니다. 방침을 저장하거나 어디로 보내지 않습니다.</p>
+      </div>
+      <nav class="foot-links" aria-label="바닥글 링크">
+        <a href="https://github.com/changgi/policyline">GitHub 저장소</a>
+        <a href="https://github.com/changgi/policyline/blob/main/README.md">사용 안내</a>
+        <a href="https://github.com/changgi/policyline/blob/main/LICENSE">MIT 라이선스</a>
+        <a href="#method">판정 기준</a>
+        <a href="https://changgi.archives.ai.kr/">만든 사람</a>
+      </nav>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 송창기 · MIT License · 개인정보 처리 없음(no server)</span>
+      <span>버전 <code>v1.0.0</code> · 외부 CDN 0 · 정적 페이지</span>
+    </div>
+  </div>
+</footer>
+
+<noscript>
+  <p style="padding:16px;background:#e2eeec;color:#14453f">이 도구는 브라우저에서 방침을 읽습니다. JavaScript를 켜 주세요.</p>
+</noscript>
+
+<script type="module" src="assets/app.js?v=20261209a"></script>
+</body>
+</html>
